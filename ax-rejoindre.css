@@ -22,15 +22,7 @@
 .nr-wrap { width: 100%; max-width: 1200px; margin-inline: auto; padding-inline: 24px; }
 .nr-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-/* ─── NAV : encre foncée sur l'orange du hero ───── */
-.ax-rejoindre #navbar:not(.scrolled) .nav-links > li > a,
-.ax-rejoindre #navbar:not(.scrolled) .nav-dropdown-trigger { color: var(--nr-ink); }
-.ax-rejoindre #navbar:not(.scrolled) .nav-links > li > a:hover,
-.ax-rejoindre #navbar:not(.scrolled) .nav-dropdown-trigger:hover { color: #fff; }
-.ax-rejoindre #navbar:not(.scrolled) .nav-cta-join,
-.ax-rejoindre #navbar:not(.scrolled) .nav-cta-join:hover { border-color: var(--nr-ink); background: var(--nr-ink); color: #fff; }
-.ax-rejoindre #navbar:not(.scrolled) .nav-cta:not(.nav-cta-join) { background: #fff; color: var(--nr-ink); }
-.ax-rejoindre #navbar:not(.scrolled) .burger span { background: var(--nr-ink); }
+/* ─── NAV : le hero est violet, la barre garde son style clair par défaut (cf. ax.css) ─── */
 
 /* ─── Briques ───────────────────────────────────── */
 .nr-kicker {
@@ -112,17 +104,18 @@
   min-height: 100svh;
   display: flex;
   align-items: center;
-  background: linear-gradient(140deg, var(--nr-orange-2) 0%, var(--nr-orange) 60%, #ea7b3c 100%);
-  color: var(--nr-ink);
+  /* Violet de marque Actinuance (#68017f), avec une lumière plus vive en haut à gauche. */
+  background: linear-gradient(140deg, #8a2fa3 0%, #68017f 55%, #4d0865 100%);
+  color: #fff;
 }
 .nr-hero-tris i {
   position: absolute;
   clip-path: polygon(50% 0, 100% 100%, 0 100%);
   pointer-events: none;
 }
-.nr-hero-tris i:nth-child(1) { left: -6%; bottom: -18%; width: 34vw; aspect-ratio: 1.15; background: rgba(255, 255, 255, 0.14); transform: rotate(-12deg); }
-.nr-hero-tris i:nth-child(2) { left: 38%; top: 12%; width: 4vw; min-width: 34px; aspect-ratio: 1.15; background: var(--nr-violet); transform: rotate(18deg); }
-.nr-hero-tris i:nth-child(3) { right: 4%; bottom: 8%; width: 6vw; min-width: 44px; aspect-ratio: 1.15; background: rgba(42, 15, 58, 0.16); transform: rotate(160deg); }
+.nr-hero-tris i:nth-child(1) { left: -6%; bottom: -18%; width: 34vw; aspect-ratio: 1.15; background: rgba(255, 255, 255, 0.08); transform: rotate(-12deg); }
+.nr-hero-tris i:nth-child(2) { left: 38%; top: 12%; width: 4vw; min-width: 34px; aspect-ratio: 1.15; background: var(--nr-orange); transform: rotate(18deg); }
+.nr-hero-tris i:nth-child(3) { right: 4%; bottom: 8%; width: 6vw; min-width: 44px; aspect-ratio: 1.15; background: rgba(199, 160, 255, 0.3); transform: rotate(160deg); }
 
 .nr-hero-inner {
   position: relative;
@@ -135,10 +128,10 @@
   align-items: center;
   gap: 40px;
 }
-.nr-hero .ax-crumb { color: rgba(42, 15, 58, 0.72); }
+.nr-hero .ax-crumb { color: rgba(255, 255, 255, 0.74); }
 .nr-hero .ax-crumb a { color: inherit; }
-.nr-hero .ax-crumb a:hover { color: var(--nr-ink); }
-.nr-hero .ax-crumb span[aria-current] { color: var(--nr-ink); font-weight: 600; }
+.nr-hero .ax-crumb a:hover { color: #fff; }
+.nr-hero .ax-crumb span[aria-current] { color: #fff; font-weight: 600; }
 
 .ax-rejoindre main .nr-hero h1 {
   font-family: 'Raleway', sans-serif;
@@ -146,11 +139,17 @@
   font-weight: 800;
   line-height: 1.02;
   letter-spacing: -0.045em;
-  color: var(--nr-ink);
+  color: #fff;
 }
 .nr-l { display: block; }
 .nr-l + .nr-l { margin-top: 0.08em; }
-.nr-hero-lead { max-width: 34ch; margin-top: 30px; font-size: clamp(1.1rem, 1.6vw, 1.32rem); line-height: 1.55; font-weight: 500; color: var(--nr-ink); }
+.nr-hero-lead { max-width: 34ch; margin-top: 30px; font-size: clamp(1.1rem, 1.6vw, 1.32rem); line-height: 1.55; font-weight: 500; color: rgba(255, 255, 255, 0.92); }
+
+/* Sur le violet : le mot surligné « progresser » passe à l'orange (il était violet sur violet), bouton et lien en clair. */
+.nr-hero .nr-mk--v { --mk: var(--nr-orange); color: var(--nr-ink); }
+.nr-hero .nr-btn--ink { background: var(--nr-orange); color: var(--nr-ink); box-shadow: 0 14px 34px -14px rgba(241, 136, 71, 0.8); }
+.nr-hero .nr-btn--ink:hover { background: var(--nr-orange-2); }
+.nr-hero .nr-arrow { color: #fff; }
 
 /* Lignes du titre : montée à l'ouverture de la page. */
 @keyframes nr-rise { from { opacity: 0; transform: translateY(40px); } }
