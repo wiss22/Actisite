@@ -477,3 +477,76 @@
   .nr-hero .nr-l, .nr-hero-lead, .nr-hero .nr-actions, .nr-tri { animation: none; }
   .nr-mk, .nr-perk h3 span, .nr-card, .nr-pola, .nr-stair-btn { transition: none; }
 }
+
+
+/* ══════════════════════════════════════════════
+   Passe anti-« design générique »
+   Aplats de la charte (violet, sombre, un seul accent orange), coins resserrés,
+   sans ombre diffuse ni lueur, surlignage réservé au hero et à l'appel final,
+   mouvement réservé aux changements d'état.
+════════════════════════════════════════════════ */
+.ax-rejoindre { --nr-vivid: #7030a0; --ax-radius: 12px; }
+
+/* Hero : aplat violet, triangles pleins. */
+.nr-hero { background: #68017f; }
+.nr-hero-tris i:nth-child(1) { background: #7030a0; }
+.nr-hero-tris i:nth-child(3) { background: #b57ee0; }
+.nr-tri { filter: none; animation: none; }
+
+/* Boutons : coins nets, aplat, pas de lueur ni de remontée. */
+.nr-btn { border-radius: 8px; box-shadow: none; transition: background-color 0.3s ease; }
+.nr-btn:hover { transform: none; }
+.nr-btn--ink, .nr-btn--orange, .nr-hero .nr-btn--ink { box-shadow: none; }
+.nr-arrow::after { content: '>'; }
+
+/* Rythme et coins. */
+.nr-sec { padding-block: clamp(72px, 8vw, 112px); }
+.nr-stairs-sec { padding-block: clamp(96px, 11vw, 150px); }
+.nr-sec.nr-first, .ax-rejoindre .ax-over, .ax-rejoindre .ax-over > :first-child { border-radius: 16px 16px 0 0; }
+
+/* « Ce que vous trouverez » : cartes sombres à plat, un seul accent. */
+.nr-card, .nr-card:hover { border-radius: 12px; box-shadow: none; transform: none; }
+.nr-card:hover::after { transform: rotate(-14deg); }
+.nr-card--o, .nr-card--v, .nr-card--l, .nr-card--w, .nr-card--p, .nr-card--d { background: var(--ax-dark); color: #fff; border: 0; --tri: #7030a0; }
+.nr-card--o, .nr-card--w { --tri: var(--nr-orange); }
+.ax-rejoindre main .nr-card h3,
+.ax-rejoindre main .nr-card--w h3,
+.ax-rejoindre main .nr-card--d h3 { color: #fff; }
+
+/* Surlignage : conservé dans le hero, « Vie du cabinet » et l'appel final. Ailleurs, le mot prend la couleur. */
+.nr-sec:not(#vie-du-cabinet) .nr-mk {
+  padding: 0;
+  background: none !important;
+  color: var(--nr-violet) !important;
+}
+/* Avantages : section conservée telle quelle (titres surlignés au passage, rythme d'origine). */
+.nr-perks-sec { padding-block: clamp(96px, 11vw, 150px); }
+
+/* Recrutement : le chemin garde son point (progression réelle). Plus de dégradé. */
+.nr-path-line i { background: var(--nr-orange); }
+
+/* Perspectives : pas de filet ni de triangle sur chaque point. */
+.nr-point { padding-top: 0; border-top: 0; }
+.nr-point h3::before { display: none; }
+
+/* Escalier : rampe de violets de la charte, dernière marche en orange. */
+.nr-stair:nth-child(1) { --c: #ead9f3; }
+.nr-stair:nth-child(2) { --c: #b57ee0; }
+.nr-stair:nth-child(3) { --c: #7030a0; --t: #fff; }
+.nr-stair:nth-child(4) { --c: #68017f; --t: #fff; }
+.nr-stair:nth-child(5) { --c: #371846; --t: #fff; }
+.nr-stair-btn { border-radius: 12px 12px 4px 4px; }
+.nr-stair-btn:hover, .nr-stair.is-on .nr-stair-btn { box-shadow: none; }
+
+/* Photos : coins resserrés, pas de zoom au survol. */
+.nr-pola { border-radius: 12px; }
+.nr-pola:hover img { transform: none; }
+
+/* Appel final : aplat sombre, bouton orange. */
+.nr-cta { background: var(--ax-dark); }
+.ax-rejoindre main .nr-cta h2 { color: #fff; }
+.nr-cta .nr-mk--v { --mk: var(--nr-orange); color: var(--nr-ink); }
+.nr-cta .nr-btn--ink { background: var(--nr-orange); color: var(--nr-ink); }
+.nr-cta .nr-btn--ink:hover { background: var(--nr-orange-2); }
+.nr-cta-tris i:nth-child(1) { background: var(--nr-orange); }
+.nr-cta-tris i:nth-child(2) { background: #4b1d63; }

@@ -154,7 +154,7 @@
   border-bottom: 2px solid var(--acc);
   padding-bottom: 4px;
 }
-.xh-cta::after { content: '→'; transition: transform 0.3s ease; }
+.xh-cta::after { content: '>'; transition: transform 0.3s ease; }
 .xh-cta:hover::after { transform: translateX(5px); }
 
 /* Offres : tuiles numérotées, contrastées sur le panneau ; au survol la
@@ -196,7 +196,7 @@
   letter-spacing: -0.02em;
 }
 .xh-offer::after {
-  content: '→';
+  content: '>';
   display: grid;
   place-items: center;
   width: 38px;
@@ -275,7 +275,7 @@
     padding: 20px 18px 20px 58px;
   }
   .xh-intro h3 a::after {
-    content: '→';
+    content: '>';
     display: grid;
     flex: none;
     place-items: center;
@@ -506,7 +506,7 @@
 
 /* « Découvrir l'équipe » : un vrai bouton sous le texte de présentation. */
 .ax-about-body .ax-btn--team { margin-top: 32px; gap: 10px; }
-.ax-btn--team::after { content: '→'; transition: transform 0.3s var(--ax-ease); }
+.ax-btn--team::after { content: '>'; transition: transform 0.3s var(--ax-ease); }
 .ax-btn--team:hover::after { transform: translateX(4px); }
 
 /* Mobile : boutons empilés et centrés, chiffres en lignes, secteurs tous visibles. */
@@ -668,3 +668,88 @@
   .df-card:focus-visible .df-back,
   .df-card:hover .df-back { opacity: 1; }
 }
+
+
+/* ══════════════════════════════════════════════
+   Passe anti-« design générique » (accueil uniquement)
+   Aplats de la charte, coins resserrés, sans ombres diffuses,
+   sans verre dépoli, sans numéros décoratifs ni mouvement ambiant.
+════════════════════════════════════════════════ */
+.home-page { --ax-radius: 12px; }
+
+/* 1. Hero et bandeau expertises : aplat violet foncé, plus de lavis dégradé.
+      Les triangles deviennent des formes pleines de la charte. */
+.home-page .ax-hero { background: var(--ax-dark); }
+.home-page .ax-tri--a i { background: var(--ax-purple); }
+.home-page .ax-tri--b i { background: #7030a0; }
+.home-page .ax-tri--c i { background: var(--ax-orange); }
+.home-page .ax-tri--d i { background: rgba(255, 255, 255, 0.16); }
+.xh { background: var(--ax-dark); }
+
+/* 2. Un fond domine (violet), l'orange reste l'accent net. */
+.xh-panel--2 { --tile: rgba(255, 255, 255, 0.12); --tile-h: #f18847; --tile-hink: #2a0f3a; --bg1: #7030a0; --bg2: #7030a0; --ink: #fff; --soft: rgba(255, 255, 255, 0.82); --acc: #f18847; --mk: #f18847; --mk-ink: #2a0f3a; --line: rgba(255, 255, 255, 0.16); }
+.xh-panel--1, .xh-panel--4 { --bg1: #68017f; --bg2: #68017f; }
+.xh-panel--4 { --bg1: #4b1d63; --bg2: #4b1d63; }
+.df-card--1 .df-face { background: var(--ax-dark); color: #fff; }
+.df-card--1 .df-face p { color: rgba(255, 255, 255, 0.9); }
+.df-card--1 .ax-commit-tri { background: rgba(241, 136, 71, 0.85); }
+.xh-panel { background: var(--bg1); }
+
+/* 3-4. Coins resserrés, aucune ombre diffuse. */
+.xh-panel { border-radius: 16px; box-shadow: none; }
+.xh-offer { border-radius: 10px; box-shadow: none; grid-template-columns: 1fr auto; }
+.xh-offer::after { border-radius: 8px; width: 34px; height: 34px; }
+.ax-une { box-shadow: none; }
+.home-page .ax-btn { border-radius: 8px; }
+.home-page .ax-over, .home-page .ax-over > :first-child { border-radius: 16px 16px 0 0; }
+.home-page .ax-seg, .home-page .ax-seg button { border-radius: 8px; }
+
+/* 5. « À la une » : aplats, pas de verre dépoli, pas de pastille ronde. */
+.ax-une { background: var(--ax-dark); border: 0; }
+.ax-une-title {
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+  border-radius: 6px;
+  background: var(--ax-orange);
+  color: var(--ax-dark);
+  font-weight: 600;
+}
+.ax-une-arrow { border-radius: 8px; }
+
+/* 6. Plus de numérotation décorative : ni filigrane géant, ni numéro dans les offres.
+      Seul le repère de navigation du carrousel garde ses numéros (il a une fonction). */
+.xh-big, .xh-orb { display: none; }
+
+/* 7. Pas de soulignement décoratif : la flèche suffit. */
+.xh-cta { border-bottom: 0; padding-bottom: 0; }
+
+/* 8. Mouvement : retour d'état seulement. Plus de décalage au survol, plus de
+      boucles ambiantes ; les formes sectorielles sont des triangles de la charte. */
+.xh-offer:hover, .xh-offer:focus-visible { transform: none; }
+.xh-offer:hover::after, .xh-offer:focus-visible::after { transform: none; }
+.ax-panel-art { position: relative; align-self: stretch; min-height: 320px; }
+.ax-panel-art::before, .ax-panel-art::after {
+  content: '';
+  position: absolute;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+.ax-panel-art::before { right: 14%; bottom: 0; width: 58%; aspect-ratio: 1 / 0.88; background: var(--ax-purple); }
+.ax-panel-art::after { left: 16%; bottom: 0; width: 26%; aspect-ratio: 1 / 0.88; background: var(--ax-orange); }
+
+
+/* 10. « Nos engagements » : une liste, plus trois cartes jumelles. */
+.ax-aboutsec .ax-commit,
+.ax-aboutsec .ax-commit--1,
+.ax-aboutsec .ax-commit--2 {
+  min-height: 0;
+  padding: 22px 0 0;
+  border-radius: 0;
+  border-top: 1px solid rgba(55, 24, 70, 0.28);
+  background: none;
+  color: var(--ax-ink);
+}
+.ax-aboutsec .ax-commit h4 { color: var(--ax-purple); font-size: 1.2rem; }
+.ax-aboutsec .ax-commit p,
+.ax-aboutsec .ax-commit--1 p { color: var(--ax-ink); }
+.ax-aboutsec .ax-commit .ax-commit-tri { display: none; }
+.ax-aboutsec .ax-commits { gap: clamp(24px, 4vw, 56px); }
+

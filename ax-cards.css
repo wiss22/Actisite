@@ -1,0 +1,33 @@
+/* ══════════════════════════════════════════════
+   ACTINUANCE — Cartes : un seul gabarit sur toutes les pages
+   Coins resserrés (12 px, 16 px pour les grands panneaux), aplats sans ombre
+   diffuse ni halo, pas de remontée au survol.
+   Chargée en dernier : elle l'emporte sur les feuilles de chaque page.
+════════════════════════════════════════════════ */
+:root, .ax-page { --ax-radius: 12px; }
+
+/* Grand volet blanc qui recouvre l'ouverture de page. */
+.ax-over, .ax-over > :first-child, .ax-subnav + .ax-section { border-radius: 16px 16px 0 0 !important; }
+
+/* Coins codés en dur : même rayon que les autres cartes. */
+.ax-berg-col, .ax-case-meta div, .ax-unes .ax-pubs-feed .offer-related-card,
+.ax-page .article-content figure, .lx-index-pic { border-radius: 12px !important; }
+.ax-page .article-content blockquote { border-radius: 0 12px 12px 0 !important; }
+.ax-page .ax-pub-linkedin .blog-linkedin-band-wrap { border-radius: 16px !important; }
+.ax-article-head { border-radius: 16px !important; }
+
+/* Pages à la une (Cyber for AI, DORA, Swift CSP, CRA) : grands panneaux à 16 px. */
+.sp-risk, .sp-offer, .sp-tile, .dr-axe, .dr-axes.is-pinned .dr-axe, .sw-evo, .sw-proof { border-radius: 16px !important; }
+
+/* Aucune ombre diffuse ni halo coloré sur les cartes. */
+.ax-owner > img, .ax-owner .team-photo-wrap,
+.ax-feeds a.ax-pubcard:hover, .ax-stack--grid .ax-xcard:hover,
+.ax-career .career-card.is-hovered, .ax-career .career-card.is-active,
+.ax-page .ax-pubgrid .ressource-card:hover,
+.ax-spot .ax-vectors, .sp-offer.is-on, .sw-proof { box-shadow: none !important; }
+
+/* Pas de remontée au survol : le lien se reconnaît à son contenu. */
+.ax-feeds a.ax-pubcard:hover, .ax-stack--grid .ax-xcard:hover,
+.ax-career .career-card.is-hovered, .ax-career .career-card.is-active,
+.ax-page .ax-pubgrid .ressource-card:hover,
+.ax-unes a.rex-card:hover, .ax-unes a.ax-pubcard:hover { transform: none !important; }

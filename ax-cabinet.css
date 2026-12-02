@@ -593,3 +593,14 @@
 .ax-leader:focus .ax-leader-bio { opacity: 1; transform: none; }
 .ax-leader:focus-visible .ax-leader-media { outline: 3px solid var(--ax-orange); outline-offset: 4px; }
 .ax-leader-media .team-linkedin-badge { z-index: 3; }
+
+/* ─── Postes ouverts : passe anti-« design générique » ───
+   Plus de barre d'accent ni d'ombre diffuse : l'état (survol, ouvert) se lit au fond et au trait. */
+.ax-jobs .job-card { padding-left: clamp(26px, 3.6vw, 48px); border-radius: 12px; }
+.ax-jobs .job-card::before { display: none; }
+.ax-jobs .job-card:hover { background: #fbf7fd; box-shadow: none; }
+.ax-jobs .job-card.is-open { background: #fff; box-shadow: inset 0 0 0 2px var(--ax-purple); }
+.ax-jobs .ressource-tag, .ax-jobs .job-meta-chip { border-radius: 6px; }
+.ax-jobs .job-expand-btn { border-radius: 8px; }
+.ax-jobs .job-expand-icon { border-radius: 6px; }
+.ax-jobs .job-card .btn-primary { border-radius: 8px; }
